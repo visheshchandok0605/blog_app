@@ -1,0 +1,22 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Posts" %>
+
+<h1>Posts</h1>
+
+<nav>
+  <%= link_to "All Posts", posts_path %> |
+  <%= link_to "Published", published_posts_path %> |
+  <%= link_to "Unpublished", unpublished_posts_path %>
+</nav>
+
+<div id="posts">
+  <% @posts.each do |post| %>
+    <%= render post %>
+    <p>
+      <%= link_to "Show this post", post %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New post", new_post_path %>
